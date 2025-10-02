@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <title>予約完了ページ（テスト）</title>
+
+    <!-- GA4タグ：G-XXXXXXXXXXをあなたのGA4測定IDに置き換える -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-SGDZXCWK8C"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-SGDZXCWK8C');
+
+      // CVイベント送信
+      gtag('event', 'reservation_complete', {
+        'utm_source': new URLSearchParams(window.location.search).get('utm_source'),
+        'utm_medium': new URLSearchParams(window.location.search).get('utm_medium'),
+        'utm_campaign': new URLSearchParams(window.location.search).get('utm_campaign')
+      });
+    </script>
+</head>
+<body>
+    <h1>予約完了ページ（テスト）</h1>
+    <p>GA4でCVイベント <strong>reservation_complete</strong> が計測されます。</p>
+
+    <p>UTM情報:</p>
+    <ul>
+        <li>utm_source: <span id="utm_source"></span></li>
+        <li>utm_medium: <span id="utm_medium"></span></li>
+        <li>utm_campaign: <span id="utm_campaign"></span></li>
+    </ul>
+
+    <script>
+      // ページにUTMを表示
+      const params = new URLSearchParams(window.location.search);
+      document.getElementById('utm_source').innerText = params.get('utm_source');
+      document.getElementById('utm_medium').innerText = params.get('utm_medium');
+      document.getElementById('utm_campaign').innerText = params.get('utm_campaign');
+    </script>
+</body>
+</html>
